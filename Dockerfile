@@ -3,7 +3,7 @@ FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6
 # podinfo source commit built as the service binary (podinfo 7.0.0).
 ARG PODINFO_COMMIT=8f30e3ad3bf6e7b49dff35cf5e00bc0fa83233a0
 # The service's own version, reported by /version and --version.
-ARG APP_VERSION=1.0.0
+ARG APP_VERSION=1.0.1
 # Commit SHA of this repository, passed by the build workflow.
 ARG REVISION=unknown
 ARG TARGETOS
