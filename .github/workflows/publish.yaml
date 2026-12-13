@@ -8,7 +8,6 @@ permissions: {}
 
 jobs:
   image:
-    if: github.repository != 'nubis-weather/service-template'
     uses: nubis-weather/.github/.github/workflows/image.yaml@121839bb02e49a0b6583f4225cfee716670c2f6a # v1.1.0
     permissions:
       contents: read
