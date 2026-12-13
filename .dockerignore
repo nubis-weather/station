@@ -1,0 +1,3 @@
+# The build fetches its source; only the Dockerfile is needed.
+*
+!Dockerfile

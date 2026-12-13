@@ -1,0 +1,23 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  image:
+    uses: nubis-weather/.github/.github/workflows/validate.yaml@121839bb02e49a0b6583f4225cfee716670c2f6a # v1.1.0
+    permissions:
+      contents: read
+    with:
+      kind: image
+
+  actions:
+    uses: nubis-weather/.github/.github/workflows/validate.yaml@121839bb02e49a0b6583f4225cfee716670c2f6a # v1.1.0
+    permissions:
+      contents: read
+    with:
+      kind: actions

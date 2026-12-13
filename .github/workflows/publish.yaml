@@ -1,0 +1,33 @@
+name: Publish image
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  image:
+    if: github.repository != 'nubis-weather/service-template'
+    uses: nubis-weather/.github/.github/workflows/image.yaml@121839bb02e49a0b6583f4225cfee716670c2f6a # v1.1.0
+    permissions:
+      contents: read
+      packages: write
+
+  sign:
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      packages: write
+    steps:
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - env:
+          IMAGE: ghcr.io/${{ github.repository }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: cosign sign --yes "$IMAGE@$DIGEST"
