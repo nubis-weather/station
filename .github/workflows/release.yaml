@@ -1,0 +1,56 @@
+name: Release image
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the tag against APP_VERSION
+        id: check
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          app_version=$(sed -n 's/^ARG APP_VERSION=//p' Dockerfile)
+          if [[ "$version" != "$app_version" ]]; then
+            echo "Tag $GITHUB_REF_NAME does not match APP_VERSION=$app_version" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  image:
+    needs: version
+    uses: nubis-weather/.github/.github/workflows/build-push-image.yaml@8c215b72ae04e0752b4101dcc1b2c79fa06e616d # v3.2.0
+    permissions:
+      contents: read
+      packages: write
+    with:
+      version: ${{ needs.version.outputs.version }}
+
+  sign:
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      packages: write
+    steps:
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - env:
+          IMAGE: ghcr.io/${{ github.repository }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: cosign sign --yes "$IMAGE@$DIGEST"
