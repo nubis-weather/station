@@ -3,9 +3,8 @@
 This repository holds one Nubis Weather service. The service binary is
 [podinfo](https://github.com/stefanprodan/podinfo), built from source at a
 pinned commit: the repository has a Dockerfile and workflows, no source code.
-The service's name and description come from this repository.
 
-The image holds only the binary, `/usr/local/bin/app`, as its entrypoint, and
+The image is Alpine with the binary `/usr/local/bin/app` as its entrypoint, and
 runs as the unprivileged user `app` (UID 10001). It serves HTTP on port 9898, with
 `/healthz` and `/readyz` for the probes and `/version` for the running
 version.
@@ -39,7 +38,8 @@ commit with the same version:
 git tag -s -m v1.2.3 v1.2.3 <merge commit> && git push origin v1.2.3
 ```
 
-The release workflow checks that the tag matches `APP_VERSION`, builds the
+Only org admins can create `v*` tags. The release workflow checks that the
+tagged commit is on `main` and that the tag matches `APP_VERSION`, builds the
 image for both platforms, publishes it as
 `ghcr.io/nubis-weather/<repo>:1.2.3` and signs it, keyless, as
 `release.yaml` on the tag. A version is published once: the workflow fails if
