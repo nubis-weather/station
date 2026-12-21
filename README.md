@@ -1,8 +1,9 @@
 # Nubis Weather service
 
 This repository holds one Nubis Weather service. The service binary is
-[podinfo](https://github.com/stefanprodan/podinfo), built from source at a
-pinned commit: the repository has a Dockerfile and workflows, no source code.
+[podinfo](https://github.com/stefanprodan/podinfo), imported as a Go module:
+`main.go` runs the podinfo server with the service's own defaults, and
+`go.mod` pins the podinfo release.
 
 The image is Alpine with the binary `/usr/local/bin/app` as its entrypoint, and
 runs as the unprivileged user `app` (UID 10001). It serves HTTP on port 9898, with
@@ -50,12 +51,17 @@ The Nubis Weather clusters run each kind of build in one environment: dev runs
 `main`, staging runs the latest release, and production runs the release pinned
 for it in [k8s-apps](https://github.com/nubis-weather/k8s-apps).
 
-## Change the podinfo commit
+## Update podinfo
 
-Set `PODINFO_COMMIT` in the `Dockerfile` to the full SHA of a commit in
-`github.com/stefanprodan/podinfo`, update the comment above it with the
-podinfo version, and open a pull request. The build fails if the commit does
-not exist or does not build.
+Require the new podinfo release and open a pull request:
+
+```sh
+go get github.com/stefanprodan/podinfo/v7@v7.2.0 && go mod tidy
+```
+
+The service's defaults are set in `main.go` with `app.WithDefault`, by flag
+name. A default for a flag that podinfo no longer has makes the binary exit
+with code 1 at start.
 
 ## Verify the signature
 
@@ -77,7 +83,8 @@ cosign verify \
 ## Dependencies
 
 Dependabot opens one pull request on the 1st and the 15th of each month with
-the updates of the GitHub Actions and of the Dockerfile base images.
+the updates of the GitHub Actions and of the Dockerfile base images. The
+podinfo module is updated by hand.
 
 The service binary is built from
 [podinfo](https://github.com/stefanprodan/podinfo), licensed under Apache-2.0.
