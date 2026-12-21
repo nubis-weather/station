@@ -120,7 +120,7 @@ go.opentelemetry.io/contrib/propagators/b3 v1.48.0/go.mod h1:iRMemdp2Q/JlDVJk/bz
 go.opentelemetry.io/contrib/propagators/jaeger v1.48.0 h1:A+MXzoTCLI/DloQo+Zp4NdhRDj1URtIoSLv8HSJoPNE=
 go.opentelemetry.io/contrib/propagators/jaeger v1.48.0/go.mod h1:XOw+b5wFidjIlqYiIh3uoqJw5I7DTSCkuRydhn+K6Ac=
 go.opentelemetry.io/contrib/propagators/ot v1.48.0 h1:Cy78O/FiPd9SC88+CfA2zDLsfcXUPtzNSpDQsKp5KmQ=
-go.opentelemetry.io/contrib/propagators/ot v1.48.0/go.mod h1:jdOBoh9ZRA+7lyczT1W7HvpkmJrsT5uxN8eqWrgrF78=
+go.opentelemetry.io/contrib/propagators/ot v1.48.0/go.mod h1:jdOBoh9ZRA+7lyczT1M733qGZrGXkx5asp+b2LPO04A=
 go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
 go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
 go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.24.0 h1:KVZbqtAf5shQAfbcWZsxCRiUhxfLuTfGpwhrn9HoFuE=
