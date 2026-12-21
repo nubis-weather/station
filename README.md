@@ -1,6 +1,6 @@
 # Nubis Weather service
 
-This repository holds the Nubis Weather station service. The service binary is
+This repository holds one Nubis Weather service. The service binary is
 [podinfo](https://github.com/stefanprodan/podinfo), imported as a Go module:
 `main.go` runs the podinfo server with the service's own defaults, and
 `go.mod` pins the podinfo release.
@@ -12,7 +12,6 @@ version.
 
 This repository was generated from
 [nubis-weather/service-template](https://github.com/nubis-weather/service-template).
-The `uiMessage` in `main.go` is set to the repository description.
 
 ## Publish
 
