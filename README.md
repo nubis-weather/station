@@ -32,20 +32,20 @@ the workflows.
 ## Release a new service version
 
 Bump `APP_VERSION` in the `Dockerfile` in a pull request. The service reports
-the value on `/version` and `--version`. Once it is merged, tag the merge
-commit with the same version:
+the value on `/version` and `--version`. Once it is merged, run the `Release`
+workflow on `main` with the same version:
 
 ```sh
-git tag -s -m v1.2.3 v1.2.3 <merge commit> && git push origin v1.2.3
+gh workflow run release.yaml -R nubis-weather/<repo> --ref main -f version=1.2.3
 ```
 
-Only org admins can create `v*` tags. The release workflow checks that the
-tagged commit is on `main` and that the tag matches `APP_VERSION`, builds the
-image for both platforms, publishes it as
-`ghcr.io/nubis-weather/<repo>:1.2.3` and signs it, keyless, as
-`release.yaml` on the tag. A version is published once: the workflow fails if
-the version already exists in the registry, so `1.2.3` always names the same
-image.
+The workflow checks that the version matches `APP_VERSION` on `main`, builds
+the image for both platforms, publishes it as
+`ghcr.io/nubis-weather/<repo>:1.2.3`, signs it, keyless, as `release.yaml` on
+`main`, and creates the tag `v1.2.3` and its GitHub release on the released
+commit. A version is published once: the workflow fails if the version
+already exists in the registry, so `1.2.3` always names the same image. A
+`v*` tag cannot be moved or deleted, and pushing one releases nothing.
 
 The Nubis Weather clusters run each kind of build in one environment: dev runs
 `main`, staging runs the latest release, and production runs the release pinned
@@ -76,7 +76,7 @@ cosign verify \
   "ghcr.io/nubis-weather/${repo}:main"
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp "^https://github\.com/nubis-weather/${repo}/\.github/workflows/release\.yaml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$" \
+  --certificate-identity-regexp "^https://github\.com/nubis-weather/${repo}/\.github/workflows/release\.yaml@refs/heads/main$" \
   "ghcr.io/nubis-weather/${repo}:1.2.3"
 ```
 
