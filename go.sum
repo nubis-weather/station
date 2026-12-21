@@ -114,7 +114,7 @@ go.opentelemetry.io/contrib/instrumentation/runtime v0.73.0/go.mod h1:IOQRlTdA4p
 go.opentelemetry.io/contrib/propagators/autoprop v0.73.0 h1:j2I5dwMXkOvIi954LhvSL38fi5sOAVmH0KhTjaGudR8=
 go.opentelemetry.io/contrib/propagators/autoprop v0.73.0/go.mod h1:kmzzudxNNn4dY5e/1RESOnfmy+KyJ4/gic+6uASAaAU=
 go.opentelemetry.io/contrib/propagators/aws v1.48.0 h1:Xn0FjoZ8tBnKopEL3YT4tX6MdeJW4raJvNv+11bbPcs=
-go.opentelemetry.io/contrib/propagators/aws v1.48.0/go.mod h1:0JLeClS7x0G2nAYXzxdIqXWvts5+CRg1EsLVQGoAo=
+go.opentelemetry.io/contrib/propagators/aws v1.48.0/go.mod h1:T8JYTV7gyluLrvuaN4v8f8G4+QgFAixHx9SkPAQGOAo=
 go.opentelemetry.io/contrib/propagators/b3 v1.48.0 h1:5d2dULfg+HkS/wFVq9lAfd38GJqSWN9c5Oa98K4aifA=
 go.opentelemetry.io/contrib/propagators/b3 v1.48.0/go.mod h1:iRMemdp2Q/JlDVJk/bz3+dggc+SZ2ITzrRgfq9a6bSU=
 go.opentelemetry.io/contrib/propagators/jaeger v1.48.0 h1:A+MXzoTCLI/DloQo+Zp4NdhRDj1URtIoSLv8HSJoPNE=
