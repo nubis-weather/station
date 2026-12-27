@@ -15,8 +15,9 @@ This repository was generated from
 
 ## Publish
 
-Every merge to `main` that changes a file outside `.github/` builds the image
-for `linux/amd64` and `linux/arm64` and publishes it to GHCR with two tags:
+Every merge to `main` that changes more than Markdown files and files under
+`.github/` builds the image for `linux/amd64` and `linux/arm64` and publishes it
+to GHCR with two tags:
 
 - `ghcr.io/nubis-weather/<repo>:main`, which moves with every such merge;
 - `ghcr.io/nubis-weather/<repo>:main-<commit SHA>`, the full SHA of the merged
