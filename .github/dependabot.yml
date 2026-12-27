@@ -6,11 +6,15 @@ multi-ecosystem-groups:
       cronjob: "0 6 1,15 * *"
 updates:
   - package-ecosystem: github-actions
+    cooldown:
+      default-days: 7
     directory: /
     patterns:
       - "*"
     multi-ecosystem-group: dependencies
   - package-ecosystem: docker
+    cooldown:
+      default-days: 7
     directory: /
     patterns:
       - "*"
