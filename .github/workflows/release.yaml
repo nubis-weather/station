@@ -41,7 +41,7 @@ jobs:
 
   image:
     needs: version
-    uses: nubis-weather/.github/.github/workflows/build-push-image.yaml@9afb3eff82642d9497955036feda2ecec08f9110 # v6.3.0
+    uses: nubis-weather/.github/.github/workflows/build-push-image.yaml@2555c7184c4c0c24f4dd3cd6282b94c5dfde21f2 # v6.4.0
     permissions:
       contents: read
       packages: write
@@ -64,8 +64,16 @@ jobs:
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - env:
           IMAGE: ghcr.io/${{ github.repository }}
+          VERSION: ${{ inputs.version }}
           DIGEST: ${{ needs.image.outputs.digest }}
-        run: cosign sign --yes "$IMAGE@$DIGEST"
+        run: |
+          # A later run that built the version again leaves this digest behind.
+          tagged=$(docker buildx imagetools inspect "$IMAGE:$VERSION" --format '{{.Manifest.Digest}}')
+          if [[ "$tagged" != "$DIGEST" ]]; then
+            echo "$IMAGE:$VERSION is $tagged, not $DIGEST: a later run built it again" >&2
+            exit 1
+          fi
+          cosign sign --yes "$IMAGE@$DIGEST"
 
   tag:
     needs: [image, sign]

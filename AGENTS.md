@@ -44,8 +44,10 @@ The workflow checks that the version matches `APP_VERSION` on `main`, builds
 the image for both platforms, publishes it as
 `ghcr.io/nubis-weather/<repo>:1.2.3`, signs it, keyless, as `release.yaml` on
 `main`, and creates the tag `v1.2.3` and its GitHub release on the released
-commit. A version is published once: the workflow fails if the version
-already exists in the registry, so `1.2.3` always names the same image. A
+commit. A released version is never replaced: the workflow fails if
+the version exists in the registry with its signature, so a signed `1.2.3`
+always names the same image. If a run fails, re-run its failed jobs: a
+version that was pushed but not signed is built again. A
 `v*` tag cannot be moved or deleted. Never push one: the workflow creates
 it, and a tag pushed before the run makes the release name that tag's
 commit instead of the published one.
