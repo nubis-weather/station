@@ -6,7 +6,7 @@ RUN go mod download
 COPY main.go ./
 
 # The service's own version, reported by /version and --version.
-ARG APP_VERSION=1.1.0
+ARG APP_VERSION=1.1.1
 # Commit SHA of this repository, passed by the build workflow.
 ARG REVISION=unknown
 ARG TARGETOS
